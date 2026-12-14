@@ -1,9 +1,10 @@
 
+import 'package:aula_01/store/domain/entities/product.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'bloc/product_list_event.dart';
-import 'bloc/product_list_state.dart';
-import '../../../infra/data/product_repository.dart';
+import 'product_list_event.dart';
+import 'product_list_state.dart';
+import '../../../../infra/data/product_repository.dart';
 
 // BLoC responsável por receber eventos e controlar os estados da lista de produtos.
 class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
@@ -27,7 +28,7 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
         // Emite o estado de sucesso contendo a lista de produtos.
         emit(
           ProductListLoadedState(
-            products: products,
+            products: products as List<Product>,
           ),
         );
       } catch (e) {

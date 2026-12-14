@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../features/chat/presentitation/product_list_bloc.dart';
+import '../features/chat/presentitation/bloc/product_list_bloc.dart';
 import '../features/chat/presentitation/bloc/product_list_event.dart';
 import '../features/chat/presentitation/bloc/product_list_state.dart';
 import '../infra/data/product_repository.dart';
@@ -67,7 +67,7 @@ class ProductListPage extends StatelessWidget {
                     child: ListTile(
                       contentPadding: const EdgeInsets.all(16),
 
-                      // Exibe a imagem do produto e trata possíveis erros.
+                      // Exibe a imagem do produto e trata erros se houver.
                       leading: ClipRRect(
                         borderRadius: BorderRadius.circular(8),
                         child: Image.network(
@@ -145,6 +145,7 @@ class ProductListPage extends StatelessWidget {
                         onPressed: () {
                           // Envia novamente o evento para carregar os produtos.
                           context.read<ProductListBloc>().add(
+           
                                 LoadProductListEvent(),
                               );
                         },

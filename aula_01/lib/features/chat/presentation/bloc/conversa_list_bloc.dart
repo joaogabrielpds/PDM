@@ -11,7 +11,7 @@ class ConversaListBloc extends Bloc<ConversaListEvent, ConversaListState> {
   ConversaListBloc() : super(ConversaListLoading()) {
 
     on<ConversaListInitialize>((event, emit) async {
-      await Future.delayed(const Duration(seconds: 5));
+//      await Future.delayed(const Duration(seconds: 5));
 
       List<Conversa> dados = repo.conversas;
 
@@ -25,7 +25,7 @@ class ConversaListBloc extends Bloc<ConversaListEvent, ConversaListState> {
     on<ConversaListDuplicaConversa>((event, emit) async {
       emit(ConversaListLoading());
 
-      await Future.delayed(const Duration(seconds: 5));
+      //      await Future.delayed(const Duration(seconds: 5));
 
       repo.conversas.add(event.conversa);
 

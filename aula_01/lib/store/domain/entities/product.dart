@@ -1,3 +1,4 @@
+
 class Product {
   final int id;
   final String nome;
@@ -6,6 +7,13 @@ class Product {
   final double avaliacao;
   final String imagemUrl;
 
+  // Novos atributos
+  final String descricao;
+  final String marca;
+  final int estoque;
+  final List<String> imagens;
+  final int quantidadeAvaliacoes;
+
   Product({
     required this.id,
     required this.nome,
@@ -13,5 +21,10 @@ class Product {
     required this.preco,
     required this.avaliacao,
     required this.imagemUrl,
+    this.descricao = '',
+    this.marca = '',
+    this.estoque = 0,
+    this.imagens = const [],
+    this.quantidadeAvaliacoes = 0,
   });
 }
